@@ -1,10 +1,19 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Coins, Leaf, MapPin, Recycle, TrendingUp, Trophy, Truck, Upload } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Header */}
+      <header className="absolute top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <Logo size="md" showText={true} />
+        </div>
+      </header>
+
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Hero Background with gradient overlay */}
@@ -330,6 +339,8 @@ export default function Landing() {
           </Button>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

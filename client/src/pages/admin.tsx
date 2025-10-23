@@ -42,8 +42,12 @@ import {
   Calendar,
   Leaf,
   LogOut,
+  Home,
 } from "lucide-react";
 import type { User, EwasteSubmission, Pickup } from "@shared/schema";
+import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
+import { Link } from "wouter";
 
 export default function Admin() {
   const { user, isLoading: authLoading } = useAuth();
@@ -298,27 +302,30 @@ export default function Admin() {
   if (!user?.isAdmin) return null;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="border-b border-border bg-card sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Leaf className="w-8 h-8 text-primary" />
-            <div>
-              <h1 className="font-display text-2xl font-bold text-foreground">
+            <Logo size="md" showText={true} />
+            <div className="border-l border-border pl-3 ml-1">
+              <h1 className="font-display text-xl font-bold text-foreground">
                 Admin Panel
               </h1>
-              <p className="text-sm text-muted-foreground">EcoReward Management</p>
+              <p className="text-xs text-muted-foreground">Management Dashboard</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => window.location.href = "/"}
-              data-testid="button-dashboard"
-            >
-              Dashboard
-            </Button>
+          <div className="flex items-center gap-2">
+            <Link href="/">
+              <Button
+                variant="outline"
+                size="sm"
+                data-testid="button-dashboard"
+              >
+                <Home className="w-4 h-4 mr-2" />
+                Dashboard
+              </Button>
+            </Link>
             <Button
               variant="ghost"
               onClick={() => window.location.href = "/api/logout"}
@@ -733,6 +740,8 @@ export default function Admin() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Footer />
     </div>
   );
 }

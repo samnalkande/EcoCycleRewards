@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Phone, Truck, Clock, CheckCircle2 } from "lucide-react";
 import type { Pickup } from "@shared/schema";
+import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
 
 export default function Tracking() {
   const { id } = useParams<{ id: string }>();
@@ -92,12 +94,14 @@ export default function Tracking() {
   const StatusIcon = statusInfo.icon;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="max-w-5xl mx-auto px-6 py-4">
+      <header className="border-b border-border bg-card sticky top-0 z-50">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+          <Logo size="md" showText={true} />
           <Button
-            variant="ghost"
+            variant="outline"
+            size="sm"
             onClick={() => window.location.href = "/"}
             data-testid="button-back"
           >
@@ -405,6 +409,8 @@ export default function Tracking() {
           </div>
         </div>
       </div>
+
+      <Footer />
     </div>
   );
 }

@@ -17,8 +17,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Coins, Upload, TrendingUp, Package, Truck, History, LogOut, Leaf } from "lucide-react";
+import { Coins, Upload, TrendingUp, Package, Truck, History, LogOut, Leaf, Shield } from "lucide-react";
 import type { EwasteSubmission, Pickup } from "@shared/schema";
+import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
+import { Link } from "wouter";
 
 export default function Dashboard() {
   const { user, isLoading: authLoading } = useAuth();
@@ -167,24 +170,29 @@ export default function Dashboard() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="border-b border-border bg-card sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Leaf className="w-8 h-8 text-primary" />
-            <h1 className="font-display text-2xl font-bold text-foreground" data-testid="text-app-title">
-              EcoReward
-            </h1>
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+          <Logo size="md" showText={true} />
+          <div className="flex items-center gap-2">
+            {user?.isAdmin && (
+              <Link href="/admin">
+                <Button variant="outline" size="sm" data-testid="button-admin-panel">
+                  <Shield className="w-4 h-4 mr-2" />
+                  Admin Panel
+                </Button>
+              </Link>
+            )}
+            <Button
+              variant="ghost"
+              onClick={() => window.location.href = "/api/logout"}
+              data-testid="button-logout"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
           </div>
-          <Button
-            variant="ghost"
-            onClick={() => window.location.href = "/api/logout"}
-            data-testid="button-logout"
-          >
-            <LogOut className="w-4 h-4 mr-2" />
-            Logout
-          </Button>
         </div>
       </header>
 
@@ -556,6 +564,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <Footer />
     </div>
   );
 }
